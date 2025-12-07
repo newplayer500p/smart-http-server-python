@@ -1,89 +1,313 @@
 # Smart HTTP Server
 
-Un serveur de fichiers statiques simple, multiplateforme et "intelligent" écrit en Python. Ce serveur est idéal pour le développement web local, le partage de fichiers sur un réseau local ou toute autre tâche nécessitant un serveur HTTP rapide et facile à utiliser.
+Serveur HTTP Python moderne avec upload de fichiers, drag & drop et interface élégante.
 
-## Prérequis
+## ✨ Fonctionnalités
 
-Pour utiliser ce serveur, vous devez avoir Python installé sur votre système.
+- 📤 **Upload de fichiers** - Glissez-déposez ou cliquez pour uploader plusieurs fichiers
+- 🎨 **Double vue** - Basculez entre affichage grille et liste
+- 🌓 **Mode sombre** - Thème automatique avec préférence sauvegardée
+- 🖼️ **Vignettes** - Aperçu automatique pour les images
+- 📊 **Progression en temps réel** - Suivi visuel de l'upload
+- 🔍 **Recherche instantanée** - Filtrez les fichiers en temps réel
+- ↕️ **Tri intelligent** - Triez par nom, type, taille ou date
+- 📱 **Design responsive** - Fonctionne sur mobile et desktop
+- 🌐 **Accès réseau** - Partagez sur votre réseau local
+- 🚀 **Léger** - Aucune dépendance externe
 
-1.  **Installer Python**:
-    *   Si vous ne l'avez pas, téléchargez la dernière version de Python depuis le [site officiel de Python](https://www.python.org/downloads/).
-    *   Pendant l'installation, **cochez la case "Add Python to PATH"** ou "Ajouter Python au PATH". C'est une étape très importante.
+## 📋 Prérequis
 
-2.  **Vérifier l'installation**:
-    *   Ouvrez un terminal (Command Prompt, PowerShell, ou Terminal sur macOS/Linux) et tapez :
-        ```bash
-        python --version
-        ```
-    *   Si Python est correctement installé, vous verrez la version s'afficher.
+- Python 3.6 ou supérieur
+- Aucune dépendance externe requise !
 
-## Installation
+### Installer Python
 
-1.  **Téléchargez ou clonez les fichiers** de ce projet dans un dossier sur votre ordinateur. Par exemple, `C:\Users\VotreNom\Documents\MonServeur`.
+Si vous n'avez pas Python installé :
 
-2.  **(Optionnel mais recommandé) Ajouter le dossier au PATH**:
-    *   Ajouter le dossier du serveur à votre PATH vous permet de lancer le serveur depuis n'importe quel emplacement de votre terminal.
-    *   **Windows**:
-        1.  Recherchez "Modifier les variables d'environnement pour votre compte".
-        2.  Dans la section "Variables utilisateur", sélectionnez "Path" et cliquez sur "Modifier".
-        3.  Cliquez sur "Nouveau" et ajoutez le chemin complet du dossier où vous avez placé les fichiers du serveur (ex: `C:\Users\VotreNom\Documents\MonServeur`).
-    *   **macOS/Linux**:
-        1.  Ouvrez votre fichier de configuration de shell (ex: `~/.bashrc`, `~/.zshrc`, ou `~/.profile`).
-        2.  Ajoutez la ligne suivante à la fin du fichier, en remplaçant `/chemin/vers/votre/serveur` par le chemin réel :
-            ```bash
-            export PATH="$PATH:/chemin/vers/votre/serveur"
-            ```
-        3.  Sauvegardez le fichier et redémarrez votre terminal ou exécutez `source ~/.bashrc` (ou le nom de votre fichier).
+1. Téléchargez depuis [python.org](https://www.python.org/downloads/)
+2. **Important** : Cochez "Add Python to PATH" lors de l'installation
+3. Vérifiez l'installation :
+   ```bash
+   python --version
+   ```
 
-## Utilisation
+## 🚀 Installation rapide
 
-Ouvrez un terminal et utilisez la commande correspondant à votre système d'exploitation.
+1. **Clonez ou téléchargez** le projet :
+   ```bash
+   git clone https://github.com/votre-username/smart-http-server.git
+   cd smart-http-server
+   ```
 
-*   **Windows (CMD)**:
-    ```cmd
-    server.bat
-    ```
-*   **Windows (PowerShell)**:
-    ```powershell
-    .\server.ps1
-    ```
-*   **macOS / Linux**:
-    ```bash
-    server.sh
-    ```
-    *(Si vous obtenez une erreur de permission, exécutez d'abord `chmod +x server`)*
+2. **Rendez les scripts exécutables** (macOS/Linux uniquement) :
+   ```bash
+   chmod +x server.sh
+   ```
 
-Par défaut, le serveur démarre sur le port `5000` et sert les fichiers du répertoire courant. Vous pouvez ouvrir votre navigateur et visiter `http://localhost:5000`.
+3. **⭐ Ajoutez au PATH (FORTEMENT RECOMMANDÉ)** :
+   
+   Cela vous permettra de lancer `server` depuis n'importe quel dossier !
+   
+   ### Windows
+   
+   1. Copiez le chemin complet du dossier (ex: `C:\Users\VotreNom\smart-http-server`)
+   2. Recherchez **"Variables d'environnement"** dans le menu Démarrer
+   3. Cliquez sur **"Modifier les variables d'environnement pour votre compte"**
+   4. Dans "Variables utilisateur", sélectionnez **"Path"** et cliquez sur **"Modifier"**
+   5. Cliquez sur **"Nouveau"** et collez le chemin du dossier
+   6. Cliquez sur **"OK"** pour tout fermer
+   7. **Redémarrez votre terminal** pour appliquer les changements
+   
+   ### macOS / Linux
+   
+   1. Ouvrez votre fichier de configuration shell :
+      ```bash
+      # Pour bash
+      nano ~/.bashrc
+      
+      # Pour zsh (macOS récent)
+      nano ~/.zshrc
+      ```
+   
+   2. Ajoutez cette ligne à la fin (remplacez le chemin) :
+      ```bash
+      export PATH="$PATH:/chemin/vers/smart-http-server"
+      ```
+   
+   3. Sauvegardez (Ctrl+O, Entrée, Ctrl+X pour nano)
+   
+   4. Rechargez la configuration :
+      ```bash
+      source ~/.bashrc  # ou source ~/.zshrc
+      ```
+   
+   ### ✅ Vérification
+   
+   Après l'ajout au PATH, testez dans un **nouveau terminal** :
+   
+   ```bash
+   # Naviguez vers n'importe quel dossier
+   cd ~/Documents
+   
+   # Lancez le serveur directement !
+   server          # Windows: server.bat, macOS/Linux: server.sh
+   ```
+   
+   Si ça fonctionne, vous pouvez maintenant lancer le serveur depuis n'importe où ! 🎉
 
-### Exemples
+## 💻 Utilisation
 
-*   **Servir sur un port différent (ex: 8080)**:
-    ```bash
-    server 8080
-    ```
+### Démarrage rapide
 
-*   **Servir un répertoire spécifique**:
-    ```bash
-    server 5000 /chemin/vers/votre/site-web
-    ```
-    *(Si le port n'est pas spécifié, le premier argument est traité comme le répertoire et le port par défaut `5000` est utilisé)*
+> 💡 **Astuce** : Si vous avez ajouté le dossier au PATH, vous pouvez lancer le serveur depuis n'importe quel répertoire !
 
-## Fonctionnalités "Intelligentes"
+**Windows (CMD)** :
+```cmd
+server.bat
+```
 
-Lorsque vous naviguez vers un répertoire :
+**Windows (PowerShell)** :
+```powershell
+.\server.ps1
+```
 
-*   **Comportement par défaut**: S'il existe un fichier `index.html` dans le répertoire, il sera affiché. Sinon, une liste des fichiers et dossiers sera affichée.
-*   **Forcer l'affichage de la liste**: Ajoutez `?view=list` à l'URL.
-    *   Exemple: `http://localhost:5000/mon-dossier/?view=list`
-*   **Forcer l'affichage de `index.html`**: Ajoutez `?view=app` à l'URL.
-    *   Exemple: `http://localhost:5000/mon-dossier/?view=app`
+**macOS / Linux** :
+```bash
+./server.sh
+```
 
-## Options de Ligne de Commande
+**Ou directement avec Python** :
+```bash
+python smart_server_with_upload.py
+```
 
-| Option         | Alias | Description                                                                 |
-|----------------|-------|-----------------------------------------------------------------------------|
-| `port`         |       | (Positionnel) Spécifie le port sur lequel écouter. Défaut: `5000`.           |
-| `dir`          |       | (Positionnel) Spécifie le répertoire à servir. Défaut: répertoire courant. |
-| `--force-listing`| `-f`  | Toujours afficher la liste des fichiers, même si `index.html` existe.       |
-| `--bind-local` |       | N'accepter les connexions que depuis localhost (127.0.0.1).                 |
+Par défaut, le serveur démarre sur `http://localhost:5000` et sert le répertoire courant.
 
+### Exemples d'utilisation
+
+```bash
+# Port personnalisé
+server 8080
+
+# Répertoire spécifique
+server 5000 /chemin/vers/dossier
+
+# Localhost uniquement (pas d'accès réseau)
+python smart_server_with_upload.py --bind-local
+
+# Toujours afficher la liste des fichiers
+python smart_server_with_upload.py --force-listing
+```
+
+## 🎯 Fonctionnalités avancées
+
+### Navigation intelligente
+
+Lorsque vous accédez à un répertoire :
+
+- **Comportement par défaut** : Affiche `index.html` s'il existe, sinon liste les fichiers
+- **Forcer la liste** : Ajoutez `?view=list` à l'URL
+  ```
+  http://localhost:5000/mon-dossier/?view=list
+  ```
+- **Forcer index.html** : Ajoutez `?view=app` à l'URL
+  ```
+  http://localhost:5000/mon-dossier/?view=app
+  ```
+
+### Upload de fichiers
+
+1. Cliquez sur "Uploader des fichiers" ou glissez-déposez
+2. Sélectionnez un ou plusieurs fichiers
+3. Cliquez sur "📤 Uploader"
+4. Suivez la progression en temps réel
+
+### Raccourcis clavier
+
+- **Recherche** : Commencez à taper pour filtrer
+- **Thème** : Cliquez sur 🌙/☀️ pour changer de thème
+
+## ⚙️ Options de ligne de commande
+
+| Option            | Description                                                    | Défaut            |
+|-------------------|----------------------------------------------------------------|-------------------|
+| `port`            | Port d'écoute du serveur                                       | `5000`            |
+| `--dir`           | Répertoire à servir                                            | `.` (courant)     |
+| `--force-listing` | Toujours afficher la liste, même si `index.html` existe        | Désactivé         |
+| `--bind-local`    | N'accepter que les connexions localhost (pas d'accès réseau)   | Désactivé         |
+
+### Exemples complets
+
+```bash
+# Servir le dossier Documents sur le port 8080
+python smart_server_with_upload.py 8080 --dir ~/Documents
+
+# Serveur local uniquement, toujours en mode liste
+python smart_server_with_upload.py --bind-local --force-listing
+
+# Partage sur le réseau local
+python smart_server_with_upload.py 5000 --dir /chemin/vers/partage
+```
+
+## 🛠️ Cas d'usage typiques
+
+Grâce à l'ajout au PATH, vous pouvez utiliser le serveur de manière très flexible :
+
+### Scénario 1 : Servir un projet web
+```bash
+cd /chemin/vers/mon-site-web
+server
+# Visitez http://localhost:5000
+```
+
+### Scénario 2 : Partager rapidement des fichiers
+```bash
+cd ~/Documents/Presentations
+server 8080
+# Partagez http://votre-ip:8080 avec vos collègues
+```
+
+### Scénario 3 : Zone de drop temporaire
+```bash
+cd ~/Downloads/temp
+server --dir .
+# Les autres peuvent uploader des fichiers directement
+```
+
+### Scénario 4 : Serveur de développement
+```bash
+cd ~/projets/mon-app
+server 3000
+# Travaillez avec vos fichiers locaux
+```
+
+## 🔒 Sécurité
+
+⚠️ **Important** : Ce serveur est conçu pour un usage **sur réseau local uniquement**.
+
+- Ne l'exposez **jamais** directement à Internet sans mesures de sécurité appropriées
+- Aucune authentification n'est requise par défaut
+- Tous les utilisateurs du réseau local peuvent uploader des fichiers
+
+### Configuration du pare-feu
+
+Pour permettre l'accès depuis d'autres appareils :
+
+**Windows (PowerShell Admin)** :
+```powershell
+New-NetFirewallRule -DisplayName "Python HTTP Server" -Direction Inbound -Protocol TCP -LocalPort 5000 -Action Allow
+```
+
+**Linux (UFW)** :
+```bash
+sudo ufw allow 5000/tcp
+```
+
+**macOS** :
+Le pare-feu macOS autorise généralement les serveurs locaux par défaut.
+
+## 🛠️ Ajout au PATH (Optionnel)
+
+Pour lancer le serveur depuis n'importe où :
+
+### Windows
+
+1. Recherchez "Variables d'environnement"
+2. Éditez la variable "Path"
+3. Ajoutez le chemin du dossier du serveur
+4. Redémarrez votre terminal
+
+### macOS / Linux
+
+Ajoutez à `~/.bashrc`, `~/.zshrc` ou `~/.profile` :
+
+```bash
+export PATH="$PATH:/chemin/vers/smart-http-server"
+```
+
+Puis rechargez :
+```bash
+source ~/.bashrc  # ou ~/.zshrc
+```
+
+---
+
+> 🎯 **Pourquoi c'est fortement recommandé ?**
+> 
+> Sans ajout au PATH :
+> ```bash
+> cd /chemin/complet/vers/smart-http-server
+> ./server.sh
+> ```
+> 
+> Avec ajout au PATH :
+> ```bash
+> cd n'importe/quel/dossier
+> server
+> ```
+> 
+> **Vous gagnez un temps fou !** 🚀
+
+---
+
+## 🎨 Captures d'écran
+
+*(Ajoutez ici des screenshots de l'interface)*
+
+## 📝 License
+
+MIT License - Voir le fichier `LICENSE` pour plus de détails.
+
+## 🤝 Contribution
+
+Les contributions sont les bienvenues ! N'hésitez pas à :
+
+- 🐛 Signaler des bugs
+- 💡 Proposer des fonctionnalités
+- 🔧 Soumettre des pull requests
+
+## 📧 Support
+
+Si vous rencontrez des problèmes, ouvrez une issue sur GitHub.
+
+---
